@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prestamos</title>
+    <style>
+        .mensaje-error { color: red; font-weight: bold; margin-top: 15px; }
+        .mensaje-exito { color: green; font-weight: bold; margin-top: 15px; }
+        .bloque-resultado { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; width: fit-content; }
+    </style>
+</head>
+<body>
+
+    <h1>Prestamo de libros</h1>
+
+    <h2>Selecciona el libro que deseas solicitar:</h2>
+
+    <form action="/prestamos" method="POST">
+        <input type="hidden" name="accion" value="buscar">
+        
+        <label for="titulo">Nombre del libro:</label>
+        <input type="text" id="titulo" name="titulo" value="{{ titulo_buscado if titulo_buscado else '' }}" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if estado %}
+        
+        {% if estado == 'no_existe' %}
+            <p class="mensaje-error">El libro no existe en la base de datos.</p>
+        
+        {% elif estado == 'no_disponible' %}
+            <p class="mensaje-error">El libro existe, pero no está disponible actualmente (copias agotadas).</p>
+        
+        {% elif estado == 'existe' %}
+            <div class="bloque-resultado">
+                <p>¡Libro encontrado! Hay copias disponibles.</p>
+                <form action="/prestamos" method="POST">
+                    <input type="hidden" name="accion" value="solicitar">
+                    <input type="hidden" name="titulo" value="{{ titulo_buscado }}">
+                    <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px; border: none; cursor: pointer;">
+                        Solicitar préstamo
+                    </button>
+                </form>
+            </div>
+
+        {% elif estado == 'prestado_con_exito' %}
+            <p class="mensaje-exito">¡Préstamo realizado con éxito!</p>
+        {% endif %}
+
+    {% endif %}
+
+    <br><br>
+    <a href="/">Volver al inicio</a>
+
+</body>
+</html>

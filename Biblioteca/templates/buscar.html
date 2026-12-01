@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<style>
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top:30px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:12px;
+    text-align:left;
+}
+
+th{
+    background:#2c3e50;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+/* filas seleccionables */
+.fila-libro{
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.fila-libro:hover{
+    background:#dbeafe;
+}
+
+.fila-seleccionada{
+    background:#93c5fd !important;
+}
+
+/* inputs */
+input[type="text"]{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:2px solid #93c5fd;
+    margin-top:10px;
+}
+
+/* botones 
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+*/
+
+/* alertas */
+.mensaje-exito{
+    margin-top:30px;
+    padding:20px;
+    background:#d4edda;
+    border:1px solid #28a745;
+    border-radius:10px;
+    color:#155724;
+}
+
+.mensaje-error{
+    margin-top:20px;
+    padding:15px;
+    background:#f8d7da;
+    border:1px solid #dc3545;
+    border-radius:10px;
+    color:#721c24;
+}
+
+</style>
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Libros</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body style="display: flex; flex-direction: column; min-height: 100vh; margin: 0;">
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="{{ url_for('static', filename='css/libros.png') }}" alt="Icono Libros" class="navbar-logo">
+            <span>El Gato Librero</span>
+        </div>
+        <div class="navbar">
+            <a href="/" class="navbar-a">Inicio</a>
+            <a href="/catalogo" class="navbar-a">Catálogo</a>
+            <a href="/buscar" class="navbar-a">Buscar</a>
+            <a href="/prestamos" class="navbar-a">Préstamos</a>
+            <a href="/devoluciones" class="navbar-a">Devoluciones</a>
+            {% if session.get('rol') == 'administrador' %}
+                <a href="/historial" class="navbar-a">Historial</a>
+                <a href="/baja" class="navbar-a">Baja</a>
+                <a href="/registro" class="navbar-a">Registro</a>
+                <a href="/registro_estudiantes" class="navbar-a">Estudiantes</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <button class= "regresar"><a href="/">ㅤㅤ🠈ㅤㅤ</a></button>
+        <h1>Buscar Libros</h1>
+
+        <form method="POST">
+            <input type="text" name="texto" placeholder="Escribe un título">
+            <button type="submit">Buscar</button>
+        </form>
+
+        <br>
+
+        {% if estado %}
+            {% if estado == 'no_existe' %}
+                <p class="mensaje-error">El libro buscado no existe o no se encuentra registrado en el sistema.</p>
+            {% endif %}
+        {% endif %}
+
+        {% if libros %}
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Detalles</th>
+                </tr>
+
+                {% for libro in libros %}
+                <tr>
+                    <td>{{ libro.id_libro }}</td>
+                    <td>{{ libro.titulo }}</td>
+                    <td>{{ libro.autor }}</td>
+                    <td>
+                        <a href="/detalle/{{ libro.id_libro }}">Ver Detalles</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        <br><br>
+    </div>
+ <footer style="background-color: #24170f; color: #ffffff; padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 2px solid #f4cb52; font-family: Georgia, 'Times New Roman', serif;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 40px; font-weight: bold; color: #f4cb52; line-height: 1; letter-spacing: -1px;">EGL</span>
+        <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.2;">
+            <span style="font-size: 15px; letter-spacing: 1px; color: #f3efe6;">EL GATO LIBRERO</span>
+            <span style="font-size: 13px; letter-spacing: 0.8px; color: #d6cfc2;">| VENTA DE LIBROS</span>
+        </div>
+    </div>
+    <div>
+        <a href="https://www.facebook.com" target="_blank" style="color: #f3efe6; text-decoration: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 15px; font-weight: 400; margin: 0;">
+            El Gato Librero - Página de Facebook
+        </a>
+    </div>
+</footer>
+</body>
+
+</html>

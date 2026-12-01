@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catálogo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <img src="{{ url_for('static', filename='css/libros.png') }}" alt="Icono Libros" class="navbar-logo">
+            <span>El Gato Librero</span>
+        </div>
+        <div class="navbar">
+            <a href="/" class="navbar-a">Inicio</a>
+            <a href="/catalogo" class="navbar-a">Catálogo</a>
+            <a href="/buscar" class="navbar-a">Buscar</a>
+            <a href="/prestamos" class="navbar-a">Préstamos</a>
+            <a href="/devoluciones" class="navbar-a">Devoluciones</a>
+            {% if session.get('rol') == 'administrador' %}
+                <a href="/historial" class="navbar-a">Historial</a>
+                <a href="/baja" class="navbar-a">Baja</a>
+                <a href="/registro" class="navbar-a">Registro</a>
+                <a href="/registro_estudiantes" class="navbar-a">Estudiantes</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="contenedor">
+        <button class="regresar"><a href="/">ㅤㅤ🠈ㅤㅤ</a></button>
+        <h1>Catálogo de Libros</h1>
+        
+        <div class="catalogo-grid">
+            {% for libro in libros %}
+                {% set num_imagen = (loop.index0 % 4) + 1 %}
+                
+                <div class="tarjeta-libro">
+                    <div class="tarjeta-imagen-wrapper">
+                        <img src="{{ url_for('static', filename='css/libro' ~ num_imagen ~ '.png') }}" alt="Libro" class="libro-icono">
+                    </div>
+                    <div class="tarjeta-contenido">
+                        <span class="libro-id">ID: #{{ libro.id_libro }}</span>
+                        <h3 class="libro-titulo" title="{{ libro.titulo }}">{{ libro.titulo }}</h3>
+                        
+                        <div class="libro-stock">
+                             <p><strong>Precio:</strong> ${{ "%.2f"|format(libro.precio) }}</p>
+                            <p><strong>Disponibles:</strong> <span class="badge {{ 'disponible' if libro.disponibles > 0 else 'agotado' }}">{{ libro.disponibles }}</span></p>
+                        </div>
+                                                
+                        <a href="/detalle/{{ libro.id_libro }}" class="btn-detalles">
+                            Ver Detalles
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <footer style="background-color: #24170f; color: #ffffff; padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; margin-top: 40px; border-top: 2px solid #f4cb52; font-family: Georgia, 'Times New Roman', serif;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 40px; font-weight: bold; color: #f4cb52; line-height: 1; letter-spacing: -1px;">EGL</span>
+        <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.2;">
+            <span style="font-size: 15px; letter-spacing: 1px; color: #f3efe6;">EL GATO LIBRERO</span>
+            <span style="font-size: 13px; letter-spacing: 0.8px; color: #d6cfc2;">| VENTA DE LIBROS</span>
+        </div>
+    </div>
+    <div>
+        <a href="https://www.facebook.com" target="_blank" style="color: #f3efe6; text-decoration: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 15px; font-weight: 400; margin: 0;">
+            El Gato Librero - Página de Facebook
+        </a>
+    </div>
+</footer>
+</body>
+</html>

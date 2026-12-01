@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Biblio Horizonte</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <img src="static\css\libros.png" alt="Icono Libros" class="navbar-logo">
+                <span>Biblio Horizonte</span>
+            </div>
+        </nav>
+
+        <div class="contenedor">
+            <h1>    SISTEMA BIBLIOTECARIO HORIZONTE</h1>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                
+                {% if session['rol'] == 'administrador' %}
+                    <h2>Panel de Administración</h2>
+                    <p>Bienvenido, <strong>{{ session['nombre'] }}</strong>. Gestiona los módulos internos de la librería:</p>
+                    <br>
+                    
+                    <a href="/catalogo"><button type="button">Ver Catálogo</button></a>
+                    <a href="/historial"><button type="button">Ver Historial de Préstamos</button></a>
+                    <a href="/registro"><button type="button" style="background-color: #10b981;">Registrar Nuevo Libro</button></a>
+                    <a href="/baja"><button type="button" style="background-color: #10b981;">Dar de baja un libro</button></a>
+                    <a href="/registro_estudiantes"><button type="button" style="background-color: green;">Registrar estudiantes</button></a>
+                    
+                    <br><br><br>
+                    <a href="/logout" style="color: #ef4444; font-weight: bold; text-decoration: none;">Salir del Modo Administrador</a>
+
+                {% else %}
+                    <h2>Portal de Lectores</h2>
+                    <p>Selecciona una de las siguientes opciones para gestionar tus solicitudes:</p>
+                    <br>
+                    
+                    <a href="/catalogo"><button type="button">Ver Catálogo</button></a>
+                    <a href="/buscar"><button type="button">Buscar Libros</button></a>
+                    <a href="/prestamos"><button type="button">Solicitar Préstamo</button></a>
+                    <a href="/devoluciones"><button type="button">Registrar Devolución</button></a>
+                    
+                    <br><br><br>
+                    <hr style="border: 1px solid #e5e7eb; width: 80%; margin: 0 auto;">
+                    <br>
+                    
+                    <p style="font-size: 14px; color: #ffffff; margin-bottom: 10px;">¿Eres parte del personal administrativo?</p>
+                    <a href="/login"><button type="button" style="background-color: #4b5563; font-size: 14px; padding: 8px 16px;">Login Administrador</button></a>
+                {% endif %}
+
+            </div>
+        </div>
+<footer style="background-color: #24170f; color: #ffffff; padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; margin-top: 40px; border-top: 2px solid #f4cb52; font-family: Georgia, 'Times New Roman', serif;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 40px; font-weight: bold; color: #f4cb52; line-height: 1; letter-spacing: -1px;">EGL</span>
+        <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.2;">
+            <span style="font-size: 15px; letter-spacing: 1px; color: #f3efe6;">EL GATO LIBRERO</span>
+            <span style="font-size: 13px; letter-spacing: 0.8px; color: #d6cfc2;">| VENTA DE LIBROS</span>
+        </div>
+    </div>
+    <div>
+        <a href="https://www.facebook.com" target="_blank" style="color: #f3efe6; text-decoration: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 15px; font-weight: 400; margin: 0;">
+            El Gato Librero - Página de Facebook
+        </a>
+    </div>
+</footer>
+</body>
+</html>

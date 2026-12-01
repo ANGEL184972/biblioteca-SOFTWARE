@@ -1,0 +1,431 @@
+/* PALETA DE COLORES (Estilo El Gato Librero: Crema, Carbón, Dorado y Azul Pizarra) */
+
+body {
+    background-image: linear-gradient(rgba(247, 243, 232, 0.45), rgba(247, 243, 232, 0.55)), url(bibliofondo.png);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: #23201e;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    width: 85%;
+    max-width: 1100px;
+    margin: 50px auto;
+    background-color: #fffdf8;
+    border-color: #e5dcc6;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 30px -20px rgba(24, 22, 21, 0.22), 0 4px 12px -5px rgba(244, 203, 82, 0.15);
+    border: 1px solid #e5dcc6;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* TÍTULOS PRINCIPALES */
+h1 {
+    text-align: center;
+    font-family: Century gothic;
+    text-decoration-style: dotted;
+    color: #374a6e;
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* SUBTÍTULOS */
+h2 {
+    text-align: center;
+    color: #cfa327;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+/* TABLAS ESTILIZADAS */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 25px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(24, 22, 21, 0.08);
+    border: 1px solid #e5dcc6;
+}
+
+/* ENCABEZADOS DE TABLA */
+th {
+    background-color: #181615;
+    color: #f4cb52;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* CELDAS */
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #ede4d0;
+    text-align: center;
+    color: #2b2724;
+    font-size: 15px;
+    background-color: #fffdf8;
+}
+
+/* EFECTO HOVER EN FILAS */
+tr:hover td {
+    background-color: #fdf6df;
+    color: #181615;
+    transition: background-color 0.2s ease;
+}
+
+/* FORMULARIOS E INPUTS */
+form {
+    text-align: center;
+    margin: 20px 0;
+}
+
+label {
+    font-weight: 600;
+    color: #23201e;
+    display: block;
+    margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 60%;
+    max-width: 400px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid #e5dcc6;
+    font-size: 16px;
+    background-color: #f7f3e8;
+    color: #23201e;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #f4cb52;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(244, 203, 82, 0.22);
+}
+
+/* BOTONES MODERNOS */
+button, .btn {
+    background-color: #181615;
+    color: #f4cb52;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 6px -1px rgba(24, 22, 21, 0.2);
+    display: inline-block;
+    margin: 8px;
+}
+
+button:hover {
+    background-color: #f4cb52;
+    color: #181615;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px -1px rgba(207, 163, 39, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Cambiar estilos para botones grises (como el de Login Administrador) */
+button[style*="background-color: #4b5563"],
+button[style*="background-color: #4b5563"]:hover {
+    background-color: #374a6e !important;
+    color: #ffffff !important;
+}
+
+.regresar {
+    background-color: #2b2724;
+    color: #f4cb52;
+    padding: 10px;
+    padding-top: 0%;
+    padding-bottom: 15px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(24, 22, 21, 0.2);
+    margin: 2px;
+    border-radius: 25px;
+}
+
+/* ENLACES Y RETORNOS */
+a {
+    text-decoration: none;
+    color: #374a6e;
+    font-weight: 600;
+    transition: color 0.2s ease;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+a:hover {
+    color: #cfa327;
+}
+
+/* MENSAJES Y ALERTAS */
+.mensaje, .mensaje-exito, .mensaje-error {
+    padding: 16px;
+    margin: 25px auto;
+    border-radius: 12px;
+    font-weight: 600;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.mensaje-exito {
+    background-color: #fdf6df;
+    border-left: 5px solid #cfa327;
+    color: #23201e;
+}
+
+.mensaje-error {
+    background-color: #fef2f2;
+    border-left: 5px solid #ef4444;
+    color: #991b1b;
+}
+
+.bloque-resultado {
+    background-color: #f7f3e8;
+    border: 1px solid #e5dcc6;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* BARRA DE NAVEGACIÓN (NAVBAR) */
+.navbar {
+    background-color: #f7f3e8;
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(24, 22, 21, 0.1);
+}
+
+/* Contenedor del Logotipo e Icono */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #374a6e;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.navbar-a {
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-top: 0;
+    border-radius: 20px;
+    padding: 10px;
+}
+
+.navbar-a:hover {
+    background-color: #181615;
+    color: #f4cb52;
+}
+
+.navbar-logo {
+    width: 52px;   /* Antes lo tenías en 32px */
+    height: 42px;  /* Ajusta según qué tan alto lo quieras */
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #f4cb52;
+}
+
+/* Contenedor de los Links */
+.navbar-menu {
+    display: flex;
+    gap: 5px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Enlaces individuales de la barra */
+.navbar-item {
+    color: #23201e;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin: 0;
+}
+
+/* Efecto Hover en las opciones de la barra */
+.navbar-item:hover {
+    background-color: #181615;
+    color: #f4cb52;
+}
+
+/* Item Activo o Destacado */
+.navbar-item.activo {
+    background-color: #f4cb52;
+    color: #181615;
+}
+
+/* NUEVO DISEÑO EN CUADROS (GRID DE TARJETAS DE LIBROS) */
+
+/* Contenedor del catálogo adaptativo */
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* Tarjeta individual del libro */
+.tarjeta-libro {
+    background-color: #fffdf8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(24, 22, 21, 0.06);
+    border: 1px solid #e5dcc6;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor sobre un libro */
+.tarjeta-libro:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(24, 22, 21, 0.14);
+    border-color: #f4cb52;
+}
+
+/* Contenedor superior para la imagen */
+.tarjeta-imagen-wrapper {
+    background-color: #f7f3e8;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #ede4d0;
+}
+
+/* Tamaño de la imagen del libro alternativo */
+.libro-icono {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+/* Contenido de la tarjeta */
+.tarjeta-contenido {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* ID discreto en la parte superior */
+.libro-id {
+    font-size: 12px;
+    color: #6b645c;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Título adaptado a las cajas */
+.libro-titulo {
+    font-size: 16px;
+    color: #374a6e;
+    margin: 8px 0 12px 0;
+    font-weight: 700;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 42px;
+}
+
+/* Sección de información de inventario */
+.libro-stock {
+    background-color: #f7f3e8;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.libro-stock p {
+    margin: 4px 0;
+    color: #2b2724;
+}
+
+/* Indicadores de disponibilidad visual (Badges) */
+.badge {
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge.disponible {
+    background-color: #fdf6df;
+    color: #78350f;
+}
+
+.badge.agotado {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Botón personalizado de detalles adaptado a la tarjeta */
+.btn-detalles {
+    background-color: #181615;
+    color: #f4cb52 !important;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: auto;
+    transition: background-color 0.2s ease;
+}
+
+.btn-detalles:hover {
+    background-color: #f4cb52;
+    color: #181615 !important;
+}
+```[cite: 30, 31]
+
+.footer-cafe {
+    background-color: #3b2618 !important;
+    color: #f4cb52 !important;
+    text-align: center;
+    padding: 18px 20px;
+    margin-top: 40px;
+    border-top: 3px solid #f4cb52;
+}
+
+.footer-cafe p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}

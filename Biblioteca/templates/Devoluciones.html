@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Ventas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+
+    <style>
+        .fila {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .fila:hover {
+            background-color: #3d8ef7;
+        }
+
+        .seleccionado {
+            background-color: #76acf4 !important;
+        }
+
+        .alerta-error-box {
+            background-color: #f4a3a3;
+            border: 1px solid #fbaf3e;
+            color: #b44b40;
+            font-weight: bold;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .alerta-ok-box {
+            background-color: #e1eee1;
+            border: 1px solid #a5f1c5;
+            color: #1e7d32;
+            font-weight: bold;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+        <div class="navbar-brand">
+            <img src="static\css\libros.png" alt="Icono Libros" class="navbar-logo">
+            <span>El Gato Librero</span>
+        </div>
+        <div class="navbar">
+            <a href="/" class="navbar-a">Inicio</a>
+            <a href="/catalogo" class="navbar-a">Catálogo</a>
+            <a href="/buscar" class="navbar-a">Buscar</a>
+            <a href="/prestamos" class="navbar-a">Préstamos</a>
+            <a href="/devoluciones" class="navbar-a">Devoluciones</a>
+            {% if session.get('rol') == 'administrador' %}
+                <a href="/historial" class="navbar-a">Historial</a>
+                <a href="/baja" class="navbar-a">Baja</a>
+                <a href="/registro" class="navbar-a">Registro</a>
+                <a href="/registro_estudiantes" class="navbar-a">Estudiantes</a>
+            {% endif %}
+        </div>
+    </nav>
+
+<div class="contenedor">
+<button class= "regresar"><a href="/">ㅤㅤ🠈ㅤㅤ</a></button>
+    <h1>Devolución de libros</h1>
+    <form method="POST">
+        <input type="hidden" name="accion" value="buscar">
+
+        <label>Matrícula</label>
+        <input type="text" name="matricula" value="{{ matricula }}" required>
+
+        <button type="submit">Buscar libros</button>
+    </form>
+
+
+    {% if estado == 'usuario_no_existe' %}
+        <div class="alerta-error-box">
+            La matrícula ingresada no existe en el sistema.
+        </div>
+    {% endif %}
+
+    {% if estado == 'sin_prestamos' %}
+        <div class="alerta-error-box">
+            Este usuario no tiene libros prestados.
+        </div>
+    {% endif %}
+
+    {% if estado == 'devolucion_ok' %}
+        <div class="alerta-ok-box">
+            Libros devueltos con éxito
+
+            {% if libros_devueltos %}
+                <ul>
+                    {% for l in libros_devueltos %}
+                        <li>{{ l }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <br>
+
+    {% if estado == 'mostrar_libros' %}
+
+    <form method="POST" id="formDevolucion">
+
+        <input type="hidden" name="accion" value="devolver">
+        <input type="hidden" name="matricula" value="{{ matricula }}">
+
+        <table class="tabla-libros">
+
+            <tr>
+                <th>Título</th>
+            </tr>
+
+            {% for l in libros_usuario %}
+            <tr class="fila" data-id="{{ l.id_prestamo }}">
+                <td>{{ l.titulo_libro }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <br>
+
+        <button type="submit">Confirmar devolución</button>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+<script>
+document.querySelectorAll(".fila").forEach(fila => {
+    fila.addEventListener("click", function () {
+        this.classList.toggle("seleccionado");
+    });
+});
+
+document.addEventListener("submit", function (e) {
+
+    if (e.target.id === "formDevolucion") {
+
+        document.querySelectorAll(".input-libro").forEach(i => i.remove());
+
+        document.querySelectorAll(".fila.seleccionado").forEach(fila => {
+
+            let id = fila.getAttribute("data-id");
+
+            let input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "libros";
+            input.value = id;
+            input.classList.add("input-libro");
+
+            e.target.appendChild(input);
+        });
+    }
+});
+</script>
+
+</body>
+</html>

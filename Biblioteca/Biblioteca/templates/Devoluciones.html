@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Devoluciones</title>
+
+        <style>
+            .mensaje-error { color: red; font-weight: bold; margin-top: 15px; }
+            .mensaje-exito { color: green; font-weight: bold; margin-top: 15px; }
+            .bloque-resultado { margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; width: fit-content; }
+        </style>
+    </head>
+
+    <body>
+        <h1>Devolución de libros</h1>
+
+        <h2>Ingresa el título del libro que deseas devolver:</h2>
+
+        <form action="/devoluciones" method="POST">
+            <input type="hidden" name="accion" value="buscar">
+        
+            <label for="titulo">Nombre del libro:</label>
+            <input type="text" id="titulo" name="titulo" value="{{ titulo_buscado if titulo_buscado else '' }}" required>
+            <button type="submit">Buscar</button>
+        </form>
+
+        {% if estado %}
+        
+        {% if estado == 'no_existe' %}
+            <p class="mensaje-error">El libro no existe en el sistema.</p>
+        
+        {% elif estado == 'completo' %}
+            <p class="mensaje-error">Todos los ejemplares de este libro ya están en la librería (no hay préstamos pendientes).</p>
+        
+        {% elif estado == 'apto' %}
+            <div class="bloque-resultado">
+                <p>¡Libro encontrado! Hay registros de préstamos pendientes para este título.</p>
+                <form action="/devoluciones" method="POST">
+                    <input type="hidden" name="accion" value="devolver">
+                    <input type="hidden" name="titulo" value="{{ titulo_buscado }}">
+                    <button type="submit" style="background-color: #2196F3; color: white; padding: 10px; border: none; cursor: pointer;">
+                        Registrar Devolución
+                    </button>
+                </form>
+            </div>
+
+        {% elif estado == 'devolucion_con_exito' %}
+            <p class="mensaje-exito">¡Devolución registrada con éxito! El inventario ha sido actualizado.</p>
+        {% endif %}
+
+        {% endif %}
+
+        <br><br>
+        <a href="/">Volver al inicio</a>
+    </body>
+</html>

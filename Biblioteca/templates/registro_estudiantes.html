@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registro de Estudiantes</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+        <div class="navbar-brand">
+            <img src="static\css\libros.png" alt="Icono Libros" class="navbar-logo">
+            <span>Biblio Horizonte</span>
+        </div>
+        <div class="navbar">
+            <a href="/" class="navbar-a">Inicio</a>
+            <a href="/catalogo" class="navbar-a">Catálogo</a>
+            <a href="/buscar" class="navbar-a">Buscar</a>
+            <a href="/prestamos" class="navbar-a">Préstamos</a>
+            <a href="/devoluciones" class="navbar-a">Devoluciones</a>
+            {% if session.get('rol') == 'administrador' %}
+                <a href="/historial" class="navbar-a">Historial</a>
+                <a href="/baja" class="navbar-a">Baja</a>
+                <a href="/registro" class="navbar-a">Registro</a>
+                <a href="/registro_estudiantes" class="navbar-a">Estudiantes</a>
+            {% endif %}
+        </div>
+    </nav>
+
+<div class="contenedor">
+<button class= "regresar"><a href="/">ㅤㅤ🠈ㅤㅤ</a></button>
+    <h1>Registro de Estudiantes</h1>
+
+    <h2>Ingresa los datos del estudiante</h2>
+
+    <form action="/registro_estudiantes" method="POST">
+
+        <label for="nombre">
+            Nombre:
+        </label>
+
+        <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            required
+        >
+
+        <br><br>
+
+        <label for="apellidos">
+            Apellidos:
+        </label>
+
+        <input
+            type="text"
+            id="apellidos"
+            name="apellidos"
+            required
+        >
+
+        <br><br>
+
+        <label for="matricula">
+            Matricula:
+        </label>
+
+        <input
+            type="text"
+            id="matricula"
+            name="matricula"
+            required
+        >
+
+        <br><br>
+
+        <label for="carrera">
+            Carrera:
+        </label>
+
+        <input
+            type="text"
+            id="carrera"
+            name="carrera"
+            required
+        >
+
+        <br><br>
+
+        <button
+            type="submit"
+            style="
+                background-color: #18b0a9;
+                color: white;
+                padding: 12px 20px;
+                border: none;
+                cursor: pointer;
+                font-weight: bold;
+            "
+        >
+            Registrar estudiante
+        </button>
+
+    </form>
+
+    {% if estado %}
+
+        {% if estado == 'exito' %}
+
+            <p class="mensaje-exito">
+                Estudiante registrado correctamente
+            </p>
+
+        {% elif estado == 'matricula_repetida' %}
+
+            <p class="mensaje-error">
+                La matricula ya existe
+            </p>
+
+        {% elif estado == 'error_db' %}
+
+            <p class="mensaje-error">
+                Error interno en la base de datos
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+    <br><br>
+
+</div>
+
+</body>
+</html>

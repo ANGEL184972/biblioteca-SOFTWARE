@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Baja de Libros por ISBN - Panel Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <style>
+        /* Ajustes para sustituir azules y rojos por tonos cálidos, dorados y ámbar */
+        .contenedor {
+            border-top: 4px solid #d97706;
+        }
+        h1, h2 {
+            color: #451a03;
+        }
+        input[type="text"] {
+            border: 2px solid #eab308;
+            background-color: #fffbeb;
+            color: #451a03;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d97706;
+            background-color: #fefce8;
+        }
+        button[type="submit"] {
+            background-color: #eab308;
+            color: #24170f;
+            border: 2px solid #ca8a04;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+        .mensaje-aviso {
+            color: #78350f;
+            background-color: #fef3c7;
+            border-left: 5px solid #d97706;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .bloque-resultado {
+            border: 2px solid #eab308;
+            padding: 16px;
+            margin-top: 20px;
+            background-color: #fefce8;
+            border-radius: 8px;
+            color: #451a03;
+        }
+        .bloque-resultado h3 {
+            color: #b45309;
+            margin-top: 0;
+        }
+        .btn-confirmar-baja {
+            background-color: #d97706 !important;
+            color: #ffffff !important;
+            border: 2px solid #92400e !important;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-confirmar-baja:hover {
+            background-color: #b45309 !important;
+        }
+        .mensaje-exito {
+            color: #365314;
+            background-color: #ecfccb;
+            border-left: 5px solid #65a30d;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">
+        <img src="{{ url_for('static', filename='css/libros.png') }}" alt="Icono Libros" class="navbar-logo">
+        <span>El Gato Librero</span>
+    </div>
+    <div class="navbar">
+        <a href="/" class="navbar-a">Inicio</a>
+        <a href="/catalogo" class="navbar-a">Catálogo</a>
+        <a href="/buscar" class="navbar-a">Buscar</a>
+        <a href="/prestamos" class="navbar-a">Préstamos</a>
+        <a href="/devoluciones" class="navbar-a">Devoluciones</a>
+        {% if session.get('rol') == 'administrador' %}
+            <a href="/historial" class="navbar-a">Historial</a>
+            <a href="/baja" class="navbar-a">Baja</a>
+            <a href="/registro" class="navbar-a">Registro</a>
+            <a href="/registro_estudiantes" class="navbar-a">Estudiantes</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="contenedor">
+    <button class="regresar"><a href="/">ㅤㅤ🠈ㅤㅤ</a></button>
+    <h1>Panel de Administración: Baja de Libros</h1>
+    <h2>Buscar por ISBN el libro que se eliminará del catálogo:</h2>
+
+    <form action="/baja" method="POST">
+        <input type="hidden" name="accion" value="buscar">
+       
+        <label for="isbn">ISBN del libro:</label>
+        <input type="text" id="isbn" name="isbn" value="{{ isbn_buscado if isbn_buscado else '' }}" required placeholder="Ej. 9780307474728">
+        <button type="submit">Buscar por ISBN</button>
+    </form>
+
+    {% if estado %}
+       
+        {% if estado == 'no_existe' %}
+            <p class="mensaje-aviso">Aviso: No se encontró un libro con ese ISBN o ya ha sido dado de baja en el sistema.</p>
+       
+        {% elif estado == 'error_db' %}
+            <p class="mensaje-aviso">Atención: No se pudo eliminar el libro (Verifica si tiene préstamos o ventas asociadas).</p>
+
+        {% elif estado == 'existe' and libro %}
+            <div class="bloque-resultado">
+                <h3>Confirmación de Eliminación</h3>
+                <p><strong>ISBN:</strong> {{ libro.isbn }}</p>
+                <p><strong>Título:</strong> {{ libro.titulo }}</p>
+                <p><strong>Autor:</strong> {{ libro.autor }}</p>
+                <p><strong>Cantidad en Inventario:</strong> {{ libro.cantidad }} unidades</p>
+            
+                <form action="/baja" method="POST">
+                    <input type="hidden" name="accion" value="eliminar">
+                    <input type="hidden" name="isbn" value="{{ libro.isbn }}">
+                   
+                    <button type="submit" class="btn-confirmar-baja">
+                        Confirmar y dar de baja
+                    </button>
+                </form>
+            </div>
+
+        {% elif estado == 'eliminado_con_exito' %}
+            <p class="mensaje-exito">¡El libro ha sido eliminado del catálogo con éxito!</p>
+        {% endif %}
+
+    {% endif %}
+</div>
+
+<footer style="background-color: #24170f; color: #ffffff; padding: 16px 36px; display: flex; justify-content: space-between; align-items: center; margin-top: 40px; border-top: 2px solid #f4cb52; font-family: Georgia, 'Times New Roman', serif;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-size: 40px; font-weight: bold; color: #f4cb52; line-height: 1; letter-spacing: -1px;">EGL</span>
+        <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.2;">
+            <span style="font-size: 15px; letter-spacing: 1px; color: #f3efe6;">EL GATO LIBRERO</span>
+            <span style="font-size: 13px; letter-spacing: 0.8px; color: #d6cfc2;">| VENTA DE LIBROS</span>
+        </div>
+    </div>
+    <div>
+        <a href="https://www.facebook.com" target="_blank" style="color: #f3efe6; text-decoration: none; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 15px; font-weight: 400; margin: 0;">
+            El Gato Librero - Página de Facebook
+        </a>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Libro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+<nav class="navbar">
+        <div class="navbar-brand">
+            <img src="static\css\libros.png" alt="Icono Libros" class="navbar-logo">
+            <span>Biblio Horizonte</span>
+        </div>
+        <div class="navbar">
+            <a href="/" class="navbar-a">Inicio</a>
+            <a href="/catalogo" class="navbar-a">Catálogo</a>
+            <a href="/buscar" class="navbar-a">Buscar</a>
+            <a href="/prestamos" class="navbar-a">Préstamos</a>
+            <a href="/devoluciones" class="navbar-a">Devoluciones</a>
+            {% if session.get('rol') == 'administrador' %}
+                <a href="/historial" class="navbar-a">Historial</a>
+                <a href="/baja" class="navbar-a">Baja</a>
+                <a href="/registro" class="navbar-a">Registro</a>
+                <a href="/registro_estudiantes" class="navbar-a">Estudiantes</a>
+            {% endif %}
+        </div>
+    </nav>
+<div class="contenedor">
+    <button class= "regresar"><a href="/">ㅤㅤ🠈ㅤㅤ</a></button>
+    <h1>Registrar Nuevo Libro</h1>
+    <h2>Ingresa los datos del ejemplar:</h2>
+
+    <form action="/registro" method="POST">
+        <label for="titulo">Título del Libro:</label><br>
+        <input type="text" id="titulo" name="titulo" placeholder="Ej. Cien años de soledad" required>
+        
+        <br>
+        <label for="autor">Autor:</label><br>
+        <input type="text" id="autor" name="autor" placeholder="Ej. Gabriel García Márquez" required>
+        
+        <br>
+        <label for="categoria">Categoría / Género:</label><br>
+        <input type="text" id="categoria" name="categoria" placeholder="Ej. Novela, Ciencia Ficción">
+        
+        <br>
+        <label for="isbn">ISBN:</label><br>
+        <input type="text" id="isbn" name="isbn" placeholder="Ej. 9780307474728">
+        
+        <br>
+        <label for="cantidad">Cantidad Total de Ejemplares:</label><br>
+        <input type="number" id="cantidad" name="cantidad" min="1" placeholder="Ej. 5" required style="width: 70%; padding: 12px; border-radius: 10px; border: 2px solid #93c5fd; font-size: 16px; margin-bottom: 15px;">
+        
+        <br><br>
+        <button type="submit" style="background-color: #10b981;">Guardar en Inventario</button>
+    </form>
+
+    {% if estado %}
+        {% if estado == 'exito' %}
+            <p class="mensaje" style="border-left-color: #10b981; color: #065f46; background-color: #ecfdf5;">
+                ¡Libro registrado exitosamente en el catálogo!
+            </p>
+        {% elif estado == 'error' %}
+            <p class="mensaje" style="border-left-color: #ef4444; color: #991b1b; background-color: #fef2f2;">
+                Hubo un error al procesar el registro. Inténtalo de nuevo.
+            </p>
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>
+
